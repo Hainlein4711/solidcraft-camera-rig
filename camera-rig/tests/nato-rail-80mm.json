@@ -1,0 +1,5 @@
+{
+  "entry": "nato-rail",
+  "params": { "length": 80.0, "end_stops": true },
+  "expect": { "model": { "body_count": 1 }, "reply": { "result": { "rail_width_mm": 21.0, "length_mm": 80.0 } } }
+}

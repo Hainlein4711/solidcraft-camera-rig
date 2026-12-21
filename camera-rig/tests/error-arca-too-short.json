@@ -1,0 +1,5 @@
+{
+  "entry": "arca-plate",
+  "params": { "length": 20.0 },
+  "expect": { "error": "invalid_input" }
+}

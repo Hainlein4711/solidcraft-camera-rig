@@ -1,0 +1,5 @@
+{
+  "entry": "cold-shoe-mount",
+  "params": { "kind": "receiver", "center_bore": "quarter-20" },
+  "expect": { "model": { "body_count": 1 }, "reply": { "result": { "kind": "receiver" } } }
+}

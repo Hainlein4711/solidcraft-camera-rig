@@ -1,0 +1,251 @@
+{
+  "id": "camera-rig",
+  "name": "Camera Rig",
+  "version": "0.1.0",
+  "min_host_version": "0.68.0",
+  "description": "Modular cinema & photography rig parts: 38 mm Arca-Swiss dovetail plates, 15 mm LWS single/dual 60 mm rod clamps, ISO 518 cold shoes, 21 mm NATO safety rails, and threaded lens filter cases.",
+  "capabilities": [
+    "commands@0.2"
+  ],
+  "updates": {
+    "github": "Hainlein4711/solidcraft-camera-rig"
+  },
+  "runtime": {
+    "module": "camera-rig.wasm",
+    "commands": [
+      "inspect.measure",
+      "solid.box",
+      "solid.cylinder",
+      "solid.extrude",
+      "sketch.create",
+      "sketch.line",
+      "sketch.rectangle.rounded",
+      "sketch.rectangle.two_point",
+      "sketch.slot.center_to_center",
+      "sketch.finish",
+      "view.fit",
+      "plugin.preview"
+    ],
+    "ribbon_groups": [
+      {
+        "label": "Camera Rig",
+        "entries": [
+          "arca-plate",
+          "rod-clamp-15mm",
+          "cold-shoe-mount",
+          "nato-rail",
+          "lens-filter-case"
+        ],
+        "icon": "icons/camera-rig.svg"
+      }
+    ],
+    "entries": [
+      {
+        "name": "arca-plate",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "38 mm Arca-Swiss Quick-Release Plate",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create Arca Plate",
+          "x-solidcraft-icon": "icons/arca-plate.svg",
+          "properties": {
+            "length": {
+              "type": "number",
+              "title": "Plate length",
+              "unit": "mm",
+              "default": 70.0,
+              "minimum": 40.0,
+              "maximum": 150.0,
+              "x-solidcraft-section": "Dovetail plate"
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Plate thickness",
+              "unit": "mm",
+              "default": 10.0,
+              "minimum": 8.0,
+              "maximum": 14.0
+            },
+            "safety_stops": {
+              "type": "boolean",
+              "title": "End safety-stop M3 bores",
+              "default": true,
+              "x-solidcraft-section": "Hardware & stops"
+            },
+            "anti_twist_lip": {
+              "type": "boolean",
+              "title": "Front anti-twist lip",
+              "default": true
+            }
+          }
+        }
+      },
+      {
+        "name": "rod-clamp-15mm",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "15 mm LWS Rod Clamp",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create Rod Clamp",
+          "x-solidcraft-icon": "icons/rod-clamp.svg",
+          "properties": {
+            "layout": {
+              "type": "string",
+              "title": "Clamp layout",
+              "default": "dual-60mm",
+              "x-solidcraft-section": "Rod geometry",
+              "oneOf": [
+                { "const": "single", "title": "Single 15 mm rod clamp" },
+                { "const": "dual-60mm", "title": "Dual 15 mm LWS (60 mm spacing)" }
+              ]
+            },
+            "rod_clearance": {
+              "type": "number",
+              "title": "Rod bore clearance",
+              "unit": "mm",
+              "default": 0.2,
+              "minimum": 0.1,
+              "maximum": 0.5
+            },
+            "clamp_height": {
+              "type": "number",
+              "title": "Clamp block height",
+              "unit": "mm",
+              "default": 24.0,
+              "minimum": 18.0,
+              "maximum": 35.0
+            }
+          }
+        }
+      },
+      {
+        "name": "cold-shoe-mount",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "ISO 518 Cold Shoe Mount",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create Cold Shoe",
+          "x-solidcraft-icon": "icons/cold-shoe.svg",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "title": "Shoe type",
+              "default": "receiver",
+              "x-solidcraft-section": "Cold shoe",
+              "oneOf": [
+                { "const": "receiver", "title": "Cold-shoe receiver (18.8 mm channel)" },
+                { "const": "foot", "title": "Cold-shoe adapter foot (18.4 mm)" }
+              ]
+            },
+            "base_height": {
+              "type": "number",
+              "title": "Base riser height",
+              "unit": "mm",
+              "default": 8.0,
+              "minimum": 5.0,
+              "maximum": 20.0
+            },
+            "center_bore": {
+              "type": "string",
+              "title": "Center mounting bore",
+              "default": "quarter-20",
+              "oneOf": [
+                { "const": "quarter-20", "title": "1/4\"-20 clearance (6.6 mm)" },
+                { "const": "m4", "title": "M4 clearance (4.3 mm)" },
+                { "const": "none", "title": "Solid base" }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "name": "nato-rail",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "21 mm NATO Safety Rail",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create NATO Rail",
+          "x-solidcraft-icon": "icons/nato-rail.svg",
+          "properties": {
+            "length": {
+              "type": "number",
+              "title": "Rail length",
+              "unit": "mm",
+              "default": 80.0,
+              "minimum": 40.0,
+              "maximum": 150.0,
+              "x-solidcraft-section": "Rail dimensions"
+            },
+            "end_stops": {
+              "type": "boolean",
+              "title": "Safety end-stop pins",
+              "default": true
+            }
+          }
+        }
+      },
+      {
+        "name": "lens-filter-case",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Camera Lens Filter Case",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create Filter Case",
+          "x-solidcraft-icon": "icons/filter-case.svg",
+          "properties": {
+            "filter_diameter": {
+              "type": "string",
+              "title": "Filter size",
+              "default": "77",
+              "x-solidcraft-section": "Filter slots",
+              "oneOf": [
+                { "const": "49", "title": "49 mm filter" },
+                { "const": "52", "title": "52 mm filter" },
+                { "const": "58", "title": "58 mm filter" },
+                { "const": "67", "title": "67 mm filter" },
+                { "const": "72", "title": "72 mm filter" },
+                { "const": "77", "title": "77 mm filter" },
+                { "const": "82", "title": "82 mm filter" },
+                { "const": "custom", "title": "Custom outer diameter" }
+              ]
+            },
+            "custom_diameter": {
+              "type": "number",
+              "title": "Custom filter outer diameter",
+              "unit": "mm",
+              "default": 64.0,
+              "minimum": 35.0,
+              "maximum": 110.0,
+              "x-solidcraft-visible-when": { "field": "filter_diameter", "eq": "custom" }
+            },
+            "filter_count": {
+              "type": "integer",
+              "title": "Number of filter slots",
+              "default": 3,
+              "minimum": 1,
+              "maximum": 4
+            },
+            "wall_thickness": {
+              "type": "number",
+              "title": "Wall thickness",
+              "unit": "mm",
+              "default": 2.4,
+              "minimum": 2.0,
+              "maximum": 4.0
+            }
+          }
+        }
+      }
+    ]
+  }
+}

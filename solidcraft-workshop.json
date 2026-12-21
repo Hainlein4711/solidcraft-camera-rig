@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "camera-rig",
+  "name": "Camera Rig",
+  "kind": "plugin",
+  "version": "0.1.0",
+  "licence": "Apache-2.0",
+  "min_app_version": "0.68.0",
+  "summary": "Modular cinema & photo rig parts: 38 mm Arca-Swiss plates, 15 mm LWS dual 60 mm rod clamps, ISO 518 cold shoes, 21 mm NATO safety rails, and lens filter cases.",
+  "description": "README.md",
+  "category": "hobby",
+  "tags": [
+    "camera",
+    "cinema-rig",
+    "arca-swiss",
+    "15mm-rods",
+    "nato-rail",
+    "cold-shoe",
+    "photography",
+    "filter-case",
+    "filmmaking",
+    "hobby"
+  ],
+  "permissions": [],
+  "files": [
+    { "asset": "camera-rig-0.1.0.zip", "role": "package" },
+    { "path": "images/workshop-card.png", "role": "image" },
+    { "path": "images/arca-plate.png", "role": "image" },
+    { "path": "images/rod-clamp.png", "role": "image" },
+    { "path": "images/cold-shoe-receiver.png", "role": "image" },
+    { "path": "images/cold-shoe-foot.png", "role": "image" },
+    { "path": "images/nato-rail.png", "role": "image" },
+    { "path": "images/filter-case.png", "role": "image" }
+  ]
+}

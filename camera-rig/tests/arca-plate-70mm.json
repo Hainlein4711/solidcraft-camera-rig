@@ -1,0 +1,5 @@
+{
+  "entry": "arca-plate",
+  "params": { "length": 70.0, "safety_stops": true, "anti_twist_lip": true },
+  "expect": { "model": { "body_count": 1 }, "reply": { "result": { "width_mm": 38.0, "length_mm": 70.0 } } }
+}

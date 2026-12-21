@@ -1,0 +1,5 @@
+{
+  "entry": "rod-clamp-15mm",
+  "params": { "layout": "dual-60mm" },
+  "expect": { "model": { "body_count": 1 }, "reply": { "result": { "layout": "dual-60mm", "spacing_mm": 60.0 } } }
+}

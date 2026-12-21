@@ -1,0 +1,6 @@
+crate/target/
+camera-rig/camera-rig.wasm
+camera-rig.zip
+camera-rig-*.zip
+SHA256SUMS.txt
+out/

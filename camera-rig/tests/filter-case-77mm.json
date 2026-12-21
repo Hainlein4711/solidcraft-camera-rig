@@ -1,0 +1,5 @@
+{
+  "entry": "lens-filter-case",
+  "params": { "filter_diameter": "77", "filter_count": 3 },
+  "expect": { "model": { "body_count": 1 }, "reply": { "result": { "filter_count": 3 } } }
+}
