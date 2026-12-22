@@ -28,6 +28,10 @@ All five tools are in the **Camera Rig** drop-down.
 | `nato-rail` | **21 mm NATO Safety Rail** | 21 mm NATO rail with dual `1/4"-20` slots and optional safety end-stop pins. |
 | `lens-filter-case` | **Camera Lens Filter Case** | Multi-slot protective case for 49–82 mm or custom camera lens filters with top finger notch. |
 
+## In SolidCraft
+
+![Camera Rig in SolidCraft](images/in-app.png)
+
 ## Previews
 
 | 38 mm Arca-Swiss Plate | 15 mm LWS Rod Clamp | Cold Shoe Receiver |
