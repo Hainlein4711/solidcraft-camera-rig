@@ -23,7 +23,7 @@ All five tools are in the **Camera Rig** drop-down.
 | Tool | In the Camera Rig drop-down | Description |
 |---|---|---|
 | `arca-plate` | **38 mm Arca-Swiss Quick-Release Plate** | 38 mm 45° dovetail plate with central `1/4"-20` slot, optional M3 safety-stop bores, and anti-twist lip. |
-| `rod-clamp-15mm` | **15 mm LWS Rod Clamp** | Single or dual 15 mm rod clamp (60 mm center-to-center LWS spacing) with pinch slits and M5/`1/4"-20` bores. |
+| `rod-clamp-15mm` | **15 mm LWS Rod Clamp** | Single or dual 15 mm rod clamp (60 mm center-to-center LWS spacing) with pinch slits and M5/`1/4"-20` bores. The M5 pinch screw passes beside the rod and closes the slit. |
 | `cold-shoe-mount` | **ISO 518 Cold Shoe Mount** | Cold-shoe receiver (18.8 mm channel with rear stop) or adapter foot (18.4 mm) with `1/4"-20` or M4 bore. |
 | `nato-rail` | **21 mm NATO Safety Rail** | 21 mm NATO rail with dual `1/4"-20` slots and optional safety end-stop pins. |
 | `lens-filter-case` | **Camera Lens Filter Case** | Multi-slot protective case for 49–82 mm or custom camera lens filters with top finger notch. |

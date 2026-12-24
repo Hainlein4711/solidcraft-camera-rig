@@ -4,6 +4,8 @@ mod arca_plate;
 mod cold_shoe;
 #[allow(dead_code)]
 mod common;
+#[cfg(test)]
+mod probe;
 mod filter_case;
 mod nato_rail;
 mod rod_clamp;
