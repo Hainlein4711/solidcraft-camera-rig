@@ -1,7 +1,7 @@
 {
   "id": "camera-rig",
   "name": "Camera Rig",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "min_host_version": "0.68.0",
   "description": "Modular cinema & photography rig parts: 38 mm Arca-Swiss dovetail plates, 15 mm LWS single/dual 60 mm rod clamps, ISO 518 cold shoes, 21 mm NATO safety rails, and threaded lens filter cases.",
   "capabilities": [

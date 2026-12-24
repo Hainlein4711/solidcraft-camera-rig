@@ -1,0 +1,12 @@
+{
+  "entry": "rod-clamp-15mm",
+  "params": {},
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 39137.924
+      }
+    }
+  }
+}
