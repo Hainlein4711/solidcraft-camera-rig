@@ -3,7 +3,7 @@
   "id": "camera-rig",
   "name": "Camera Rig",
   "kind": "plugin",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
   "summary": "Camera rig parts to print: Arca-Swiss plates, 15 mm rod clamps, cold shoes, NATO rails and lens filter cases, in standard sizes you can adjust.",
@@ -23,7 +23,7 @@
   ],
   "permissions": [],
   "files": [
-    { "asset": "camera-rig-0.1.4.zip", "role": "package" },
+    { "asset": "camera-rig-0.1.5.zip", "role": "package" },
     { "path": "images/workshop-card.png", "role": "image" },
     { "path": "images/arca-plate.png", "role": "image" },
     { "path": "images/rod-clamp.png", "role": "image" },

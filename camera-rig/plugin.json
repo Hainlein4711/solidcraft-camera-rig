@@ -1,7 +1,7 @@
 {
   "id": "camera-rig",
   "name": "Camera Rig",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "min_host_version": "0.68.0",
   "description": "Modular cinema & photography rig parts: 38 mm Arca-Swiss dovetail plates, 15 mm LWS single/dual 60 mm rod clamps, ISO 518 cold shoes, 21 mm NATO safety rails, and threaded lens filter cases.",
   "capabilities": [
@@ -59,6 +59,7 @@
             "length": {
               "type": "number",
               "title": "Plate length",
+              "description": "Length of the plate along the clamp.",
               "unit": "mm",
               "default": 70.0,
               "minimum": 40.0,
@@ -68,6 +69,7 @@
             "thickness": {
               "type": "number",
               "title": "Plate thickness",
+              "description": "Height of the plate.",
               "unit": "mm",
               "default": 10.0,
               "minimum": 8.0,
@@ -76,12 +78,14 @@
             "safety_stops": {
               "type": "boolean",
               "title": "End safety-stop M3 bores",
+              "description": "Adds a hole for an M3 screw near each end. The screws keep the plate from sliding out of the clamp.",
               "default": true,
               "x-solidcraft-section": "Hardware & stops"
             },
             "anti_twist_lip": {
               "type": "boolean",
               "title": "Front anti-twist lip",
+              "description": "Adds a raised edge at one end that keeps the camera from turning on the plate.",
               "default": true
             }
           }
@@ -101,6 +105,7 @@
             "layout": {
               "type": "string",
               "title": "Clamp layout",
+              "description": "One rod, or two rods 60 mm apart.",
               "default": "dual-60mm",
               "x-solidcraft-section": "Rod geometry",
               "oneOf": [
@@ -111,6 +116,7 @@
             "rod_clearance": {
               "type": "number",
               "title": "Rod bore clearance",
+              "description": "Added to the 15 mm rod diameter. Raise it if the rod is too tight.",
               "unit": "mm",
               "default": 0.2,
               "minimum": 0.1,
@@ -119,6 +125,7 @@
             "clamp_height": {
               "type": "number",
               "title": "Clamp block height",
+              "description": "Height of the clamp block.",
               "unit": "mm",
               "default": 24.0,
               "minimum": 18.0,
@@ -141,6 +148,7 @@
             "kind": {
               "type": "string",
               "title": "Shoe type",
+              "description": "The receiver holds an accessory. The foot goes into the shoe of a camera.",
               "default": "receiver",
               "x-solidcraft-section": "Cold shoe",
               "oneOf": [
@@ -151,6 +159,7 @@
             "base_height": {
               "type": "number",
               "title": "Base riser height",
+              "description": "Height of the solid base under the receiver or on the foot.",
               "unit": "mm",
               "default": 8.0,
               "minimum": 5.0,
@@ -159,6 +168,7 @@
             "center_bore": {
               "type": "string",
               "title": "Center mounting bore",
+              "description": "Hole through the middle for fastening. Choose the screw you use.",
               "default": "quarter-20",
               "oneOf": [
                 { "const": "quarter-20", "title": "1/4\"-20 clearance (6.6 mm)" },
@@ -183,6 +193,7 @@
             "length": {
               "type": "number",
               "title": "Rail length",
+              "description": "Length of the rail.",
               "unit": "mm",
               "default": 80.0,
               "minimum": 40.0,
@@ -192,6 +203,7 @@
             "end_stops": {
               "type": "boolean",
               "title": "Safety end-stop pins",
+              "description": "Adds a pin near each end that keeps the clamp from sliding off.",
               "default": true
             }
           }
@@ -211,6 +223,7 @@
             "filter_diameter": {
               "type": "string",
               "title": "Filter size",
+              "description": "Thread size of your filters. The slots allow for the wider filter ring.",
               "default": "77",
               "x-solidcraft-section": "Filter slots",
               "oneOf": [
@@ -227,6 +240,7 @@
             "custom_diameter": {
               "type": "number",
               "title": "Custom filter outer diameter",
+              "description": "Measured outside diameter of the filter ring, not its thread size.",
               "unit": "mm",
               "default": 64.0,
               "minimum": 35.0,
@@ -236,6 +250,7 @@
             "filter_count": {
               "type": "integer",
               "title": "Number of filter slots",
+              "description": "Number of filters the case holds.",
               "default": 3,
               "minimum": 1,
               "maximum": 4
@@ -243,6 +258,7 @@
             "wall_thickness": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thickness of the outer walls and the bottom.",
               "unit": "mm",
               "default": 2.4,
               "minimum": 2.0,
