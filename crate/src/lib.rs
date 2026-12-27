@@ -4,6 +4,7 @@ mod arca_plate;
 mod cold_shoe;
 #[allow(dead_code)]
 mod common;
+mod host;
 #[cfg(test)]
 mod probe;
 mod filter_case;
@@ -14,34 +15,39 @@ mod rod_clamp;
 mod component {
     wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
 
-    use craft::plugin::commands;
     use craft::plugin::types::{FieldFailure, PluginError};
     use exports::craft::plugin::entry::Guest;
     use serde_json::{Value, json};
 
     use crate::common::{self, PlanError, Step};
+    use crate::host::commands;
     use crate::{arca_plate, cold_shoe, filter_case, nato_rail, rod_clamp};
 
     struct Plugin;
 
     impl Guest for Plugin {
         fn execute(entry: String, params: String) -> Result<String, PluginError> {
-            let params: Value =
-                serde_json::from_str(&params).map_err(|e| invalid("params", e.to_string()))?;
-            common::object(&params).map_err(from_plan)?;
-            let result = match entry.as_str() {
-                "arca-plate" => run_arca(&params),
-                "rod-clamp-15mm" => run_rod_clamp(&params),
-                "cold-shoe-mount" => run_cold_shoe(&params),
-                "nato-rail" => run_nato(&params),
-                "lens-filter-case" => run_filter_case(&params),
-                other => Err(invalid("entry", format!("unknown entry: {other}"))),
-            };
-            if result.is_ok() {
-                let _ = commands::run("view.fit", "{}");
-            }
-            result
+            commands::start();
+            run_entry(&entry, &params).map_err(|e| commands::name_field(&entry, e))
         }
+    }
+
+    fn run_entry(entry: &str, params: &str) -> Result<String, PluginError> {
+        let params: Value =
+            serde_json::from_str(params).map_err(|e| invalid("params", e.to_string()))?;
+        common::object(&params).map_err(from_plan)?;
+        let result = match entry {
+            "arca-plate" => run_arca(&params),
+            "rod-clamp-15mm" => run_rod_clamp(&params),
+            "cold-shoe-mount" => run_cold_shoe(&params),
+            "nato-rail" => run_nato(&params),
+            "lens-filter-case" => run_filter_case(&params),
+            other => Err(invalid("entry", format!("unknown entry: {other}"))),
+        };
+        if result.is_ok() {
+            let _ = commands::run("view.fit", "{}");
+        }
+        result
     }
 
     fn run_steps(steps: &[Step], mut names: Vec<String>) -> Result<Vec<String>, PluginError> {
